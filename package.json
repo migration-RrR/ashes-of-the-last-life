@@ -1,0 +1,14 @@
+{
+  "name": "ashes-of-the-last-life",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ashes of the Last Life — dark fantasy RPG",
+  "scripts": {
+    "build": "node tools/build.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  }
+}
