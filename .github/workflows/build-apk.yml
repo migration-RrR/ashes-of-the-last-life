@@ -1,0 +1,45 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:        # ручной запуск: вкладка Actions -> Build Android APK -> Run workflow
+  push:
+    tags: ['v*']            # или создай тег v1.0 — APK попадёт в Releases
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install
+        run: npm install
+      - name: Build web
+        run: node tools/build.js
+      - name: Add Android platform
+        run: npx cap add android
+      - name: Landscape + fullscreen
+        run: |
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+          sed -i 's|</style>|<item name="android:windowFullscreen">true</item></style>|g' android/app/src/main/res/values/styles.xml
+      - name: Sync
+        run: npx cap sync android
+      - name: Build APK
+        run: cd android && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ashes-of-the-last-life-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: android/app/build/outputs/apk/debug/app-debug.apk
