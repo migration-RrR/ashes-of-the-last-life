@@ -14,6 +14,7 @@ Dark fantasy RPG в браузере. Мир Эрдан, герой Эйдан, 
 | `js/audio-rbd.js` | звук возвращения после смерти (вшит в код) |
 | `tools/build.js` | сборка |
 | `.github/workflows/build-apk.yml` | автосборка Android APK |
+| `android-icon/` | иконка приложения (Эйдан); перерисовать: `python3 tools/make-icon.py` |
 
 ## Как играть и править
 

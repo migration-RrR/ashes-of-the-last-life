@@ -4,7 +4,7 @@ on:
   workflow_dispatch:          # ручной запуск
   push:
     branches: [main]          # и автоматически при изменении игры
-    paths: ['index.html','css/**','js/**','tools/**','package.json','capacitor.config.json']
+    paths: ['index.html','css/**','js/**','tools/**','android-icon/**','package.json','capacitor.config.json']
 
 permissions:
   contents: write
@@ -31,6 +31,8 @@ jobs:
         run: |
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
           sed -i 's|</style>|<item name="android:windowFullscreen">true</item></style>|g' android/app/src/main/res/values/styles.xml
+      - name: App icon (Эйдан)
+        run: cp -r android-icon/res/. android/app/src/main/res/
       - name: Sync
         run: npx cap sync android
       - name: Build APK
