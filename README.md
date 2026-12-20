@@ -31,13 +31,12 @@ npm run build
 
 ## APK для Android
 
-APK собирается на GitHub сам, ничего ставить не нужно:
+APK собирается на GitHub сам, ничего ставить не нужно. Сборка запускается:
+- автоматически, когда ты меняешь файлы игры (`index.html`, `css/`, `js/`) в ветке `main`;
+- вручную: **Actions** → **Build Android APK** → **Run workflow**.
 
-1. Залей проект в репозиторий (всю папку, с `.github`).
-2. Вкладка **Actions** → **Build Android APK** → **Run workflow**.
-3. Через 5–10 минут открой готовый запуск → внизу **Artifacts** → скачай `ashes-of-the-last-life-apk` (внутри `app-debug.apk`).
+Готовый APK всегда лежит по постоянной ссылке (она же кнопка «Скачать APK» в меню игры в браузере):
+https://github.com/migration-rrr/ashes-of-the-last-life/releases/latest/download/ashes-of-the-last-life.apk
 
-Или создай тег `v1.0` (Releases → Create a new release) — APK появится прямо в релизе.
-
-Установка на телефон: открой `app-debug.apk` и разреши установку из неизвестных источников.
+Установка на телефон: открой скачанный файл и разреши установку из неизвестных источников.
 Это debug-сборка: ставится нормально, но не годится для Google Play.
